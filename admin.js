@@ -37,9 +37,10 @@ else if(r.type==='code'){o.cases=JSON.parse(r.cases);o.lang=r.lang;o.mode=r.mode
 await api('save',{table:'questions',obj:o});n++}catch{bad++}}await admin('questions');toast(`Imported ${n}, skipped ${bad}`)}
 const find=t=>document.querySelectorAll('tr').forEach((r,i)=>r.hidden=i&&!r.textContent.toLowerCase().includes(t.toLowerCase()));
 admin();
+const SOLS={c:'#include <stdio.h>\nint main(){int a,b;scanf("%d %d",&a,&b);printf("%d",a+b);return 0;}',java:'import java.util.*;\npublic class Main{public static void main(String[] x){Scanner s=new Scanner(System.in);System.out.println(s.nextInt()+s.nextInt());}}',python:'a,b=map(int,input().split())\nprint(a+b)'};
 function sample(kind){const rows=kind==='students'?[{roll:'24CS001',name:'Asha Kumar',password:'Asha@123'},{roll:'24CS002',name:'Ravi Raj',password:'Ravi@123'}]:[
 {type:'mcq',text:'Which keyword defines a function in Python?',marks:1,A:'func',B:'def',C:'function',D:'lambda',correct:2},
-...[['c','C'],['java','Java (class name Main)'],['python','Python']].map(([lang,n])=>({type:'code',text:`Using ${n}, read two integers and print their sum.`,marks:10,lang,mode:'part',cases:'[{"in":"2 3","out":"5"},{"in":"10 -4","out":"6"}]'}))];
+...[['c','C'],['java','Java (class name Main)'],['python','Python']].map(([lang,n])=>({type:'code',text:`Using ${n}, read two integers and print their sum.`,marks:10,lang,mode:'part',sol:SOLS[lang],cases:'[{"in":"2 3","out":"5"},{"in":"10 -4","out":"6"}]'}))];
 const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(rows),kind);XLSX.writeFile(wb,'sample_'+kind+'.xlsx')}
 async function importS(f){const wb=XLSX.read(await f.arrayBuffer()),clean=v=>String(v??'').replace(/[,\r\n]/g,' ').trim();
 const rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]).filter(r=>r.roll&&r.password);if(!rows.length)return toast('No rows with roll and password found');
