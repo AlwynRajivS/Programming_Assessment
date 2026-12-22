@@ -1,0 +1,11 @@
+/* extras: timer alerts, offline bar, charts, polish */
+#clock{padding:4px 14px;border-radius:99px;background:#fff2;transition:.3s}#clock.warn{background:#f59e0b;color:#111}#clock.hot{background:#e11d48;color:#fff;animation:beat .8s infinite}
+@keyframes beat{50%{transform:scale(1.12)}}
+#off{position:fixed;top:0;left:0;right:0;z-index:40;background:#e11d48;color:#fff;text-align:center;padding:8px;transform:translateY(-100%);transition:.3s}#off.on{transform:none}
+.eye{display:block;margin:-2px 0 12px}.warn{display:block;color:#e11d48;margin:-6px 0 8px}
+.pal .cur{animation:glow 1.6s infinite}@keyframes glow{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--a) 30%,transparent)}}
+.pal button{transition:transform .15s}.pal button:hover{transform:translateY(-3px) scale(1.1)}
+.hist{display:flex;gap:12px;align-items:flex-end;height:190px;margin:12px 0 22px}.hist div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;text-align:center}
+.hist i{display:block;width:100%;height:var(--h);min-height:4px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--b),var(--a));animation:grow .9s cubic-bezier(.2,.9,.3,1.2) backwards}@keyframes grow{from{height:0}}
+.medal{font-size:18px;margin:6px 0}.kbd{opacity:.6;font-size:13px;text-align:center}
+.opt.wrong{border:2px solid #e11d48;background:#e11d4826}

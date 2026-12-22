@@ -1,0 +1,38 @@
+/* pro.css: calm professional theme + full mobile responsiveness (loaded last) */
+:root{--a:#4f46e5;--b:#0284c7;--c:#0d9488;--bg:#f3f5fa;--r:14px}[data-theme=dark]{--bg:#0b1020}
+*{-webkit-tap-highlight-color:transparent}html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Lexend',system-ui,sans-serif;line-height:1.55;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+.aurora i{opacity:.12;filter:blur(110px)}
+header{background:linear-gradient(100deg,#1e1b4b,#312e81);animation:none;box-shadow:0 2px 14px #0002;position:sticky;top:0;z-index:20}
+h1{background:none;animation:none;-webkit-text-fill-color:currentColor;color:inherit;font-weight:700;letter-spacing:-.3px}
+.card{border-radius:var(--r);border:1px solid #e3e7f0;box-shadow:0 1px 2px #0f172a0d,0 8px 24px -12px #0f172a26}.card::before{height:3px;opacity:.85}
+[data-theme=dark] .card{border-color:#ffffff1a}
+.grid .card:hover{transform:translateY(-4px);box-shadow:0 18px 32px -16px #0f172a55}
+button,input,select,textarea{min-height:44px;border-radius:12px;font-family:inherit}
+input,select,textarea{font-size:16px}button{font-weight:500;letter-spacing:.1px}button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--a) 55%,transparent);outline-offset:2px}
+button:not(.alt):not(nav button):not(.seg button):not(.pal button),nav .on,.seg .on{background:var(--a)}
+#nav{background:#1e1b4b}#nav .on{background:#fff;color:#1e1b4b}
+th{background:#1e1b4b;color:#fff;white-space:nowrap}td,th{padding:10px 12px}tr:nth-child(even) td{background:#64748b0f}
+.scroll,main:has(table){overflow-x:auto;-webkit-overflow-scrolling:touch}table{min-width:520px}
+.chip{border-radius:99px;font-weight:500}label.o,.opt{padding:14px 16px;border-radius:12px;min-height:48px}
+.opt.right{border:2px solid #16a34a;background:#16a34a22}
+.code,pre.io,textarea.code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:14px;overflow:auto;max-width:100%}
+.pal button{min-width:44px;min-height:44px}
+dialog{border:0;border-radius:18px;padding:22px;width:min(92vw,460px);box-shadow:0 30px 60px -20px #0008}dialog::backdrop{background:#0f172a99;backdrop-filter:blur(3px)}
+.login{min-height:100dvh;display:grid;place-items:center;padding:16px}.login form,.login .card{width:min(100%,420px)}
+@media(max-width:900px){.shell{grid-template-columns:1fr!important}.grid{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))!important}}
+@media(max-width:700px){
+ main,.shell main,#app{padding:12px!important}.shell main{padding-bottom:96px!important}
+ .card{padding:16px}h1{font-size:20px}h2{font-size:19px}.grid{grid-template-columns:1fr!important;gap:12px}
+ header{padding:10px 12px!important;gap:8px}
+ #nav{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;width:auto!important;height:auto!important;display:flex!important;flex-direction:row!important;justify-content:space-around;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-radius:18px 18px 0 0;z-index:30;box-shadow:0 -6px 20px #0004}
+ #nav button{flex:1;min-width:0;font-size:11px;padding:6px 2px;min-height:52px}
+ .seg{flex-wrap:wrap}.seg button{flex:1 1 40%}
+ table{font-size:13px}td,th{padding:8px}
+ button:not(.alt):not(.pal button){width:auto}.card>button,.card form>button{width:100%;margin:6px 0}
+ .pal{display:flex;flex-wrap:wrap;gap:8px}dialog{padding:16px}
+ .hist{height:150px;gap:6px}#off{font-size:13px}
+}
+@media(max-width:380px){.card{padding:12px}h1{font-size:18px}#nav button{font-size:10px}}
+@media print{header,#nav,.aurora,button{display:none!important}body{background:#fff}}
