@@ -9,3 +9,4 @@
 .hist i{display:block;width:100%;height:var(--h);min-height:4px;border-radius:12px 12px 4px 4px;background:linear-gradient(180deg,var(--b),var(--a));animation:grow .9s cubic-bezier(.2,.9,.3,1.2) backwards}@keyframes grow{from{height:0}}
 .medal{font-size:18px;margin:6px 0}.kbd{opacity:.6;font-size:13px;text-align:center}
 .opt.wrong{border:2px solid #e11d48;background:#e11d4826}
+.wide{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))!important}.mini{display:inline-block;width:80px;height:8px;border-radius:9px;background:#64748b33;vertical-align:middle;overflow:hidden}.mini i{display:block;height:100%;background:linear-gradient(90deg,var(--b),var(--a))}
